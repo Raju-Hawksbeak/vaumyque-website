@@ -292,3 +292,25 @@ footer {
     gap: 15px;
   }
 }
+
+
+
+/* VAUMMYQUE Geometric V Logo */
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  box-shadow: 0 0 22px rgba(99, 102, 241, 0.3);
+}
+
+.brand-mark span {
+  font-size: 27px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+}
