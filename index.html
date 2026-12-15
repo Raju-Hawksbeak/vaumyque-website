@@ -2,285 +2,642 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1c" />
 
-  <title>VAUMYQUE | Ideas into Intelligent Software</title>
-  <meta name="description" content="VAUMYQUE is an independent AI-native software product company building thoughtful digital products.">
+  <title>VAUMYQUE — Independent AI-Native Software Company</title>
+  <meta name="description" content="VAUMYQUE is an independent AI-native software product company building thoughtful digital products and useful software experiences." />
 
-  <meta name="theme-color" content="#080d1b">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d1c;
+      --surface: #101a30;
+      --text: #f4f7ff;
+      --muted: #a3aec4;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --green: #20df83;
+      --border: rgba(255,255,255,.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,28,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand svg { width: 43px; height: 43px; }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .brand-name span {
+      background: linear-gradient(120deg,#06b6d4,#20df83);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      padding: 10px 18px;
+      border: 1px solid rgba(32,223,131,.45);
+      border-radius: 9px;
+      color: var(--green) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 660px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 78% 35%,rgba(0,180,160,.13),transparent 35%),
+        radial-gradient(ellipse at 15% 75%,rgba(37,99,235,.17),transparent 40%);
+    }
+
+    .hero-content {
+      max-width: 790px;
+      padding: 105px 0;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 23px;
+    }
+
+    h1 {
+      font-size: clamp(43px,7vw,76px);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      margin-bottom: 26px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg,#60a5fa,#22d3ee,#20df83);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 620px;
+      margin-bottom: 35px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 23px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .2s, opacity .2s;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .btn-primary {
+      color: #06111c;
+      background: linear-gradient(110deg,#38bdf8,#20df83);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* GENERAL SECTIONS */
+    section { padding: 100px 0; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 55px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(32px,5vw,45px);
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* PRODUCTS */
+    .products { background: #0b1223; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg,#14213a,#0e172a);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      min-height: 340px;
+      transition: transform .25s,border-color .25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(32,223,131,.45);
+    }
+
+    .product-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(37,99,235,.15);
+      font-size: 23px;
+      margin-bottom: 22px;
+    }
+
+    .product-category {
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .product-card h3 {
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .product-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .product-bottom {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 30px;
+      color: #7dd3fc;
+      background: rgba(14,165,233,.12);
+      border: 1px solid rgba(14,165,233,.2);
+    }
+
+    .product-link {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(32px,5vw,45px);
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .about-visual {
+      min-height: 300px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 50%,rgba(32,223,131,.12),transparent 50%),
+        linear-gradient(145deg,#101d36,#0c1427);
+    }
+
+    .about-visual svg { width: 190px; max-width: 75%; }
+
+    /* VISION */
+    .vision {
+      text-align: center;
+      background: linear-gradient(110deg,rgba(37,99,235,.13),rgba(32,223,131,.08));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vision h2 {
+      font-size: clamp(32px,5vw,48px);
+      margin-bottom: 16px;
+    }
+
+    .vision p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: auto;
+    }
+
+    /* CONTACT */
+    .contact-content {
+      text-align: center;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .contact-content h2 {
+      font-size: clamp(32px,5vw,45px);
+      margin-bottom: 18px;
+    }
+
+    .contact-content p {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .contact-note {
+      display: inline-block;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 17px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-content p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-tagline {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:850px) {
+      .product-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 35px; }
+    }
+
+    @media(max-width:650px) {
+      .nav { min-height: 72px; }
+      .brand svg { width: 37px; height: 37px; }
+      .brand-name { font-size: 19px; }
+
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 22px 5%;
+        background: #0b1223;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-cta { text-align: center; }
+
+      .hero { min-height: 570px; }
+      .hero-content { padding: 80px 0; }
+      h1 { letter-spacing: -2px; }
+      section { padding: 75px 0; }
+
+      .product-grid { grid-template-columns: 1fr; }
+      .product-card { min-height: 300px; }
+      .footer-content { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header class="header">
-    <nav class="navbar container">
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="VAUMYQUE home">
+      <svg viewBox="0 0 100 100" role="img" aria-label="VAUMYQUE V logo">
+        <defs>
+          <linearGradient id="vgrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="55%" stop-color="#06b6d4"/>
+            <stop offset="100%" stop-color="#20df83"/>
+          </linearGradient>
+        </defs>
+        <path d="M13 15 L38 15 L53 56 L76 15 L96 15 L63 83 Q55 96 45 83 Z" fill="url(#vgrad)"/>
+        <path d="M9 62 Q46 90 90 43" fill="none" stroke="#20df83" stroke-width="4" stroke-linecap="round"/>
+        <path d="M86 7 L89 16 L98 19 L89 22 L86 31 L83 22 L74 19 L83 16 Z" fill="#20df83"/>
+      </svg>
+      <span class="brand-name">VAUMY<span>QUE</span></span>
+    </a>
 
-      <a href="#home" class="brand">
-        <span class="brand-mark"><span>V</span></span>
-        <span class="brand-name">VAUMYQUE</span>
-      </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#products">Products</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Contact</a>
     </nav>
-  </header>
-
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-glow"></div>
-
-      <div class="container hero-content">
-        <div class="eyebrow">
-          INDEPENDENT AI-NATIVE SOFTWARE PRODUCT COMPANY
-        </div>
-
-        <h1>
-          Ideas into<br>
-          <span>Intelligent Software.</span>
-        </h1>
-
-        <p>
-          We build thoughtful, independent software products
-          that transform meaningful ideas into useful digital
-          experiences.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#products" class="btn btn-primary">
-            Explore Our Products <span>↗</span>
-          </a>
-          <a href="#about" class="btn btn-secondary">
-            Discover VAUMYQUE
-          </a>
-        </div>
-
-        <div class="hero-note">
-          Independent products. One vision.
-        </div>
-      </div>
-    </section>
-
-
-    <!-- PRODUCTS -->
-   
-<section class="section products-section" id="products">
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="eyebrow">OUR DIGITAL PRODUCTS</div>
-      <h2>Ideas. Built into <span>Products.</span></h2>
-      <p>
-        Exploring different possibilities through focused
-        software products, creative experiences and useful technology.
-      </p>
-    </div>
-
-    <div class="product-grid">
-
-      <!-- PREPARE EXAM SET -->
-      <article class="product-card">
-        <div class="product-top">
-          <div class="product-icon exam-icon">P</div>
-          <span class="status status-launch">Pre-launch</span>
-        </div>
-
-        <div class="product-category">EDUCATION TECHNOLOGY</div>
-        <h3>PrepareExamSet</h3>
-
-        <p>
-          An AI-powered question paper generator built to
-          simplify exam paper creation, with support for
-          Indian educational boards and languages.
-        </p>
-
-        <a href="https://question-paper-ai.vercel.app/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="product-link">
-          Explore PrepareExamSet <span>↗</span>
-        </a>
-      </article>
-
-
-      <!-- APPROVEFLOW -->
-      <article class="product-card">
-        <div class="product-top">
-          <div class="product-icon approve-icon">A</div>
-          <span class="status status-beta">Beta Testing</span>
-        </div>
-
-        <div class="product-category">CONTENT WORKFLOW</div>
-        <h3>ApproveFlow</h3>
-
-        <p>
-          A shared workspace for creators and clients to
-          review content, exchange feedback, discuss changes
-          and bring every approval together.
-        </p>
-
-        <a href="https://approvflow.pages.dev/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="product-link">
-          Explore ApproveFlow <span>↗</span>
-        </a>
-      </article>
-
-
-      <!-- THEK -->
-      <article class="product-card">
-        <div class="product-top">
-          <div class="product-icon thek-icon">T</div>
-          <span class="status status-beta">Beta Testing</span>
-        </div>
-
-        <div class="product-category">CREATIVE COMMUNITY</div>
-        <h3>Thek</h3>
-
-        <p>
-          An invite-only creative space for friends to share
-          voices, songs and comedy, jam together and build
-          something creative as a circle.
-        </p>
-
-        <a href="https://hangout-frontend.vercel.app/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="product-link">
-          Explore Thek <span>↗</span>
-        </a>
-      </article>
-
-    </div>
   </div>
-</section>
+</header>
 
+<main>
 
-    <!-- ABOUT -->
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-
-        <div class="about-visual">
-          <div class="about-orbit orbit-one"></div>
-          <div class="about-orbit orbit-two"></div>
-          <div class="about-v">V</div>
-          <div class="about-caption">BUILT WITH PURPOSE</div>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Independent AI-Native Software Company</div>
+        <h1>Ideas into <span class="gradient-text">Intelligent Software.</span></h1>
+        <p class="hero-description">
+          We build thoughtful, independent software products that transform
+          meaningful ideas into useful digital experiences.
+        </p>
+        <div class="actions">
+          <a href="#products" class="btn btn-primary">Explore Our Products ↗</a>
+          <a href="#about" class="btn btn-outline">Discover VAUMYQUE</a>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="about-content">
-          <div class="eyebrow">ABOUT VAUMYQUE</div>
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">What We're Building</div>
+        <h2>Our <span class="gradient-text">Products</span></h2>
+        <p>Independent ideas. Purposeful products. Useful digital experiences.</p>
+      </div>
 
-          <h2>
-            Independent thinking.<br>
-            <span>Intelligent building.</span>
-          </h2>
+      <div class="product-grid">
 
+        <article class="product-card">
+          <div class="product-icon">✦</div>
+          <div class="product-category">Education Technology</div>
+          <h3>PrepareExamSet</h3>
           <p>
-            VAUMYQUE is an independent AI-native software
-            product company focused on turning useful ideas
-            into meaningful digital products.
+            An AI-powered question paper generator designed to support
+            Indian educational boards and languages.
           </p>
+          <div class="product-bottom">
+            <span class="status">Pre-launch</span>
+            <a class="product-link" href="https://question-paper-ai.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a>
+          </div>
+        </article>
 
+        <article class="product-card">
+          <div class="product-icon">◈</div>
+          <div class="product-category">Content Workflow</div>
+          <h3>ApproveFlow</h3>
           <p>
-            We believe great software should solve real
-            problems, create better experiences and make
-            everyday work a little simpler.
+            A shared workspace where creators and clients can review content,
+            exchange feedback, discuss changes and bring approvals together.
           </p>
+          <div class="product-bottom">
+            <span class="status">Beta Testing</span>
+            <a class="product-link" href="https://approvflow.pages.dev/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a>
+          </div>
+        </article>
 
-          <a href="#contact" class="text-link">
-            Let's connect <span>↗</span>
-          </a>
-        </div>
+        <article class="product-card">
+          <div class="product-icon">♫</div>
+          <div class="product-category">Creative Community</div>
+          <h3>Thek</h3>
+          <p>
+            An invite-only creative space for friends to share voices, songs
+            and comedy, collaborate and create together.
+          </p>
+          <div class="product-bottom">
+            <span class="status">Beta Testing</span>
+            <a class="product-link" href="https://hangout-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a>
+          </div>
+        </article>
 
       </div>
-    </section>
+    </div>
+  </section>
 
-
-    <!-- VISION -->
-    <section class="vision-section">
-      <div class="container vision-content">
-        <div class="eyebrow">OUR APPROACH</div>
-
-        <h2>
-          Different products.<br>
-          <span>One clear vision.</span>
-        </h2>
-
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <div class="eyebrow">About VAUMYQUE</div>
+        <h2>Building software with <span class="gradient-text">purpose.</span></h2>
         <p>
-          Building useful technology through independent
-          ideas, thoughtful design and continuous innovation.
+          VAUMYQUE is an independent AI-native software product company
+          focused on turning useful ideas into meaningful digital products.
+        </p>
+        <p>
+          We believe good software should solve real problems, simplify
+          everyday experiences and create room for new possibilities.
         </p>
       </div>
-    </section>
 
-
-    <!-- CONTACT -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-
-        <div class="contact-card">
-          <div class="eyebrow">GET IN TOUCH</div>
-
-          <h2>
-            Have an idea?<br>
-            <span>Let's connect.</span>
-          </h2>
-
-          <p>
-            Interested in our products, collaboration or
-            simply want to say hello? We'd love to hear from you.
-          </p>
-
-          <!-- Replace this placeholder with your real email -->
-          <a href="mailto:hello@vaumyque.com"
-             class="btn btn-primary">
-            Contact Us <span>↗</span>
-          </a>
-        </div>
-
+      <div class="about-visual">
+        <svg viewBox="0 0 200 200" role="img" aria-label="VAUMYQUE geometric V symbol">
+          <defs>
+            <linearGradient id="aboutGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="55%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#20df83"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 25 L65 25 L105 132 L160 25 L190 25 L126 170 Q112 194 96 170 Z" fill="url(#aboutGrad)"/>
+          <path d="M12 122 Q94 174 185 75" fill="none" stroke="#20df83" stroke-width="7" stroke-linecap="round"/>
+          <path d="M165 12 L170 28 L186 33 L170 38 L165 54 L160 38 L144 33 L160 28 Z" fill="#20df83"/>
+        </svg>
       </div>
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-inner">
-
-      <a href="#home" class="brand footer-brand">
-        <span class="brand-mark"><span>V</span></span>
-        <span class="brand-name">VAUMYQUE</span>
-      </a>
-
-      <p>
-        Independent products. One vision.
-      </p>
-
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> VAUMYQUE. All rights reserved.</span>
-        <a href="#home">Back to top ↑</a>
-      </div>
-
     </div>
-  </footer>
+  </section>
 
-  <script src="script.js"></script>
+  <section class="vision">
+    <div class="container">
+      <div class="eyebrow">Our Vision</div>
+      <h2>Different products. <span class="gradient-text">One clear vision.</span></h2>
+      <p>
+        We explore ideas, build useful software and continuously improve
+        the way people work, learn and create.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact-content">
+      <div class="eyebrow">Get in Touch</div>
+      <h2>Have an idea? <span class="gradient-text">Let's connect.</span></h2>
+      <p>
+        We're working on a dedicated contact channel for VAUMYQUE.
+        In the meantime, explore our products and stay tuned for updates.
+      </p>
+      <span class="contact-note">Contact channel coming soon</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      <a class="brand" href="#home">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="footGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="55%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#20df83"/>
+            </linearGradient>
+          </defs>
+          <path d="M13 15 L38 15 L53 56 L76 15 L96 15 L63 83 Q55 96 45 83 Z" fill="url(#footGrad)"/>
+          <path d="M9 62 Q46 90 90 43" fill="none" stroke="#20df83" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">VAUMY<span>QUE</span></span>
+      </a>
+      <div class="footer-tagline">INNOVATE · SIMPLIFY · EMPOWER</div>
+    </div>
+    <p>© <span id="year"></span> VAUMYQUE. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.textContent = isOpen ? '×' : '☰';
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
