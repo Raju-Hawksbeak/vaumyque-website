@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VAUMYQUE — Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#080d1c;--panel:#101a30;--text:#f4f7ff;--muted:#a3aec4;--green:#20df83;--border:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+.wrap{width:min(1100px,92%);margin:45px auto}.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px;margin:18px 0}
+h1,h2{margin-top:0}input,textarea,select,button{font:inherit;border-radius:8px;padding:11px;border:1px solid var(--border);background:#0b1223;color:var(--text)}
+input,textarea,select{width:100%;margin:6px 0 14px}textarea{min-height:100px}button{cursor:pointer;background:#123b34;border-color:#20df83;color:#b9ffdb;font-weight:700}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.tabs button.active{background:#20df83;color:#06111c}
+.record{border-top:1px solid var(--border);padding:18px 0}.meta{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.error{color:#fca5a5}.success{color:#86efac}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{margin:22px auto}.panel{padding:17px}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><div><h1>VAUMYQUE Admin</h1><div class="meta">Private contact enquiry inbox</div></div><button id="logout" class="hidden">Sign out</button></div>
+<section id="login" class="panel" style="max-width:430px">
+<h2>Admin sign in</h2><form id="loginForm">
+<label>Email<input name="email" type="email" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">Sign in</button><p id="loginMsg" class="meta" role="status"></p>
+</form></section>
+<section id="dashboard" class="hidden">
+<div class="meta" style="margin:18px 0">Contact messages</div>
+<div id="records" class="panel">Loading…</div><p id="message" class="meta" role="status"></p>
+</section></main>
+<script>
+const $=s=>document.querySelector(s);
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Request failed");return d}
+function showAdmin(on){$("#login").classList.toggle("hidden",on);$("#dashboard").classList.toggle("hidden",!on);$("#logout").classList.toggle("hidden",!on)}
+async function check(){try{await api("/api/admin/me",{method:"GET"});showAdmin(true);load()}catch{showAdmin(false)}}
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();$("#loginMsg").textContent="Signing in…";try{const f=new FormData(e.target);await api("/api/admin/login",{method:"POST",body:JSON.stringify({email:f.get("email"),password:f.get("password")})});showAdmin(true);load()}catch(err){$("#loginMsg").textContent=err.message;$("#loginMsg").className="error"}});
+$("#logout").onclick=async()=>{await api("/api/admin/logout",{method:"POST"});showAdmin(false)};
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function load(){const box=$("#records");box.textContent="Loading…";try{const {rows}=await api("/api/admin/records",{method:"GET"});if(!rows.length){box.textContent="No submissions yet.";return}box.innerHTML=rows.map(r=>`<article class="record" data-id="${esc(r.id)}"><div class="top"><strong>${esc(r.subject)}</strong><span class="meta">${new Date(r.created_at).toLocaleString()}</span></div><p>${esc(r.message)}</p><div class="meta">${esc(r.name)} · ${esc(r.email)}${r.company?" · "+esc(r.company):""}</div><div class="grid"><label>Status<select class="status">${["new","reviewing","replied","closed"].map(s=>`<option ${r.status===s?"selected":""}>${s}</option>`).join("")}</select></label><label>Private admin notes<textarea class="notes">${esc(r.admin_notes||"")}</textarea></label></div><button class="save">Save update</button></article>`).join("");box.querySelectorAll(".save").forEach(btn=>btn.onclick=async()=>{const card=btn.closest(".record");btn.disabled=true;try{await api("/api/admin/records",{method:"PATCH",body:JSON.stringify({id:card.dataset.id,status:card.querySelector(".status").value,admin_notes:card.querySelector(".notes").value})});$("#message").textContent="Saved.";$("#message").className="success"}catch(e){$("#message").textContent=e.message;$("#message").className="error"}finally{btn.disabled=false}})}catch(e){box.textContent=e.message}}
+check();
+</script></body></html>
