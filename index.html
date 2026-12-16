@@ -1,643 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080d1c" />
-
-  <title>VAUMYQUE — Independent AI-Native Software Company</title>
-  <meta name="description" content="VAUMYQUE is an independent AI-native software product company building thoughtful digital products and useful software experiences." />
-
+  <title>VAUMYQUE — Independent Software Product Company</title>
+  <meta name="description" content="VAUMYQUE is an independent software product company building thoughtful digital products and useful software experiences." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --bg: #080d1c;
-      --surface: #101a30;
-      --text: #f4f7ff;
-      --muted: #a3aec4;
-      --blue: #2563eb;
-      --cyan: #06b6d4;
-      --green: #20df83;
-      --border: rgba(255,255,255,.1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    /* NAVIGATION */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8,13,28,.88);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      min-height: 82px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .brand svg { width: 43px; height: 43px; }
-
-    .brand-name {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .brand-name span {
-      background: linear-gradient(120deg,#06b6d4,#20df83);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 14px;
-      transition: color .2s;
-    }
-
-    .nav-links a:hover { color: var(--green); }
-
-    .nav-cta {
-      padding: 10px 18px;
-      border: 1px solid rgba(32,223,131,.45);
-      border-radius: 9px;
-      color: var(--green) !important;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 0;
-      background: transparent;
-      color: white;
-      font-size: 27px;
-      cursor: pointer;
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 660px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 78% 35%,rgba(0,180,160,.13),transparent 35%),
-        radial-gradient(ellipse at 15% 75%,rgba(37,99,235,.17),transparent 40%);
-    }
-
-    .hero-content {
-      max-width: 790px;
-      padding: 105px 0;
-    }
-
-    .eyebrow {
-      color: var(--green);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 23px;
-    }
-
-    h1 {
-      font-size: clamp(43px,7vw,76px);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      margin-bottom: 26px;
-    }
-
-    .gradient-text {
-      background: linear-gradient(100deg,#60a5fa,#22d3ee,#20df83);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-description {
-      color: var(--muted);
-      font-size: 18px;
-      max-width: 620px;
-      margin-bottom: 35px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 23px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform .2s, opacity .2s;
-    }
-
-    .btn:hover { transform: translateY(-3px); }
-
-    .btn-primary {
-      color: #06111c;
-      background: linear-gradient(110deg,#38bdf8,#20df83);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    /* GENERAL SECTIONS */
-    section { padding: 100px 0; }
-
-    .section-heading {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 55px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(32px,5vw,45px);
-      letter-spacing: -1.5px;
-      margin-bottom: 14px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    /* PRODUCTS */
-    .products { background: #0b1223; }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 22px;
-    }
-
-    .product-card {
-      background: linear-gradient(145deg,#14213a,#0e172a);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      min-height: 340px;
-      transition: transform .25s,border-color .25s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(32,223,131,.45);
-    }
-
-    .product-icon {
-      width: 49px;
-      height: 49px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: rgba(37,99,235,.15);
-      font-size: 23px;
-      margin-bottom: 22px;
-    }
-
-    .product-category {
-      color: var(--green);
-      font-size: 11px;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 9px;
-    }
-
-    .product-card h3 {
-      font-size: 23px;
-      margin-bottom: 12px;
-    }
-
-    .product-card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
-
-    .product-bottom {
-      margin-top: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .status {
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 30px;
-      color: #7dd3fc;
-      background: rgba(14,165,233,.12);
-      border: 1px solid rgba(14,165,233,.2);
-    }
-
-    .product-link {
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* ABOUT */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 65px;
-      align-items: center;
-    }
-
-    .about-copy h2 {
-      font-size: clamp(32px,5vw,45px);
-      line-height: 1.2;
-      margin-bottom: 22px;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .about-visual {
-      min-height: 300px;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(circle at 50% 50%,rgba(32,223,131,.12),transparent 50%),
-        linear-gradient(145deg,#101d36,#0c1427);
-    }
-
-    .about-visual svg { width: 190px; max-width: 75%; }
-
-    /* VISION */
-    .vision {
-      text-align: center;
-      background: linear-gradient(110deg,rgba(37,99,235,.13),rgba(32,223,131,.08));
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .vision h2 {
-      font-size: clamp(32px,5vw,48px);
-      margin-bottom: 16px;
-    }
-
-    .vision p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: auto;
-    }
-
-    /* CONTACT */
-    .contact-content {
-      text-align: center;
-      max-width: 650px;
-      margin: auto;
-    }
-
-    .contact-content h2 {
-      font-size: clamp(32px,5vw,45px);
-      margin-bottom: 18px;
-    }
-
-    .contact-content p {
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-
-    .contact-note {
-      display: inline-block;
-      color: var(--muted);
-      font-size: 13px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 12px 17px;
-    }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 0;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-content p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer-tagline {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 2px;
-      margin-top: 4px;
-    }
-
-    /* RESPONSIVE */
-    @media(max-width:850px) {
-      .product-grid { grid-template-columns: repeat(2,1fr); }
-      .about-grid { grid-template-columns: 1fr; gap: 35px; }
-    }
-
-    @media(max-width:650px) {
-      .nav { min-height: 72px; }
-      .brand svg { width: 37px; height: 37px; }
-      .brand-name { font-size: 19px; }
-
-      .menu-toggle { display: block; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        padding: 22px 5%;
-        background: #0b1223;
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 18px;
-      }
-
-      .nav-links.open { display: flex; }
-      .nav-cta { text-align: center; }
-
-      .hero { min-height: 570px; }
-      .hero-content { padding: 80px 0; }
-      h1 { letter-spacing: -2px; }
-      section { padding: 75px 0; }
-
-      .product-grid { grid-template-columns: 1fr; }
-      .product-card { min-height: 300px; }
-      .footer-content { flex-direction: column; align-items: flex-start; }
-    }
+    :root{--bg:#080d1c;--surface:#101a30;--text:#f4f7ff;--muted:#a3aec4;--blue:#2563eb;--cyan:#06b6d4;--green:#20df83;--border:rgba(255,255,255,.1)}
+    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,90%);margin:auto}header{position:sticky;top:0;z-index:100;background:rgba(8,13,28,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav{min-height:82px;display:flex;justify-content:space-between;align-items:center}.brand{display:inline-flex;align-items:center;gap:11px}.brand svg{width:43px;height:43px}.brand-name{font-size:22px;font-weight:800;letter-spacing:2px}.brand-name span{background:linear-gradient(120deg,#06b6d4,#20df83);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .nav-links{display:flex;align-items:center;gap:32px}.nav-links a{color:var(--muted);font-size:14px}.nav-links a:hover{color:var(--green)}.nav-cta{padding:10px 18px;border:1px solid rgba(32,223,131,.45);border-radius:9px;color:var(--green)!important}.menu-toggle{display:none;border:0;background:transparent;color:white;font-size:27px;cursor:pointer}
+    .hero{min-height:660px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 35%,rgba(0,180,160,.13),transparent 35%),radial-gradient(ellipse at 15% 75%,rgba(37,99,235,.17),transparent 40%)}
+    .hero-content{max-width:790px;padding:105px 0}.eyebrow{color:var(--green);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700;margin-bottom:23px}
+    h1{font-size:clamp(43px,7vw,76px);line-height:1.08;letter-spacing:-3px;margin-bottom:26px}.gradient-text{background:linear-gradient(100deg,#60a5fa,#22d3ee,#20df83);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-description{color:var(--muted);font-size:18px;max-width:620px;margin-bottom:35px}.actions{display:flex;gap:14px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border-radius:9px;font-size:14px;font-weight:700;transition:transform .2s}.btn:hover{transform:translateY(-3px)}.btn-primary{color:#06111c;background:linear-gradient(110deg,#38bdf8,#20df83)}.btn-outline{border:1px solid var(--border);color:var(--text)}
+    section{padding:100px 0}.section-heading{text-align:center;max-width:650px;margin:0 auto 55px}.section-heading h2{font-size:clamp(32px,5vw,45px);letter-spacing:-1.5px;margin-bottom:14px}.section-heading p{color:var(--muted);font-size:16px}
+    .products{background:#0b1223}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product-card{background:linear-gradient(145deg,#14213a,#0e172a);border:1px solid var(--border);border-radius:17px;padding:30px;display:flex;flex-direction:column;min-height:360px;transition:transform .25s,border-color .25s}.product-card:hover{transform:translateY(-7px);border-color:rgba(32,223,131,.45)}
+    .product-icon{width:49px;height:49px;display:grid;place-items:center;border-radius:13px;background:rgba(37,99,235,.15);font-size:23px;margin-bottom:22px}.product-category{color:var(--green);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;margin-bottom:9px}.product-card h3{font-size:23px;margin-bottom:12px}.product-card p{color:var(--muted);font-size:14px;margin-bottom:24px}.product-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .status{font-size:11px;padding:5px 10px;border-radius:30px;color:#7dd3fc;background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.2)}.product-link{color:var(--green);font-size:13px;font-weight:700}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:65px;align-items:center}.about-copy h2{font-size:clamp(32px,5vw,45px);line-height:1.2;margin-bottom:22px}.about-copy p{color:var(--muted);margin-bottom:16px}.about-visual{min-height:300px;border:1px solid var(--border);border-radius:22px;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(32,223,131,.12),transparent 50%),linear-gradient(145deg,#101d36,#0c1427)}.about-visual svg{width:190px;max-width:75%}
+    .vision{text-align:center;background:linear-gradient(110deg,rgba(37,99,235,.13),rgba(32,223,131,.08));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.vision h2{font-size:clamp(32px,5vw,48px);margin-bottom:16px}.vision p{color:var(--muted);max-width:620px;margin:auto}
+    .contact-content{text-align:center;max-width:650px;margin:auto}.contact-content h2{font-size:clamp(32px,5vw,45px);margin-bottom:18px}.contact-content p{color:var(--muted);margin-bottom:28px}
+    footer{border-top:1px solid var(--border);padding:30px 0}.footer-content{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-content p{color:var(--muted);font-size:12px}.footer-tagline{color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}
+    .modal{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}.modal.open{display:flex}.modal-box{width:min(560px,100%);max-height:92vh;overflow:auto;background:#101a30;border:1px solid var(--border);border-radius:16px;padding:28px;position:relative}.modal-box h2{font-size:25px;margin-bottom:8px}.modal-box>p{color:var(--muted);font-size:14px;margin-bottom:20px}.close{position:absolute;right:17px;top:12px;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.field{margin-bottom:12px}.field.full{grid-column:1/-1}.field label{display:block;font-size:13px;margin-bottom:5px;color:#dbe5f7}.field input,.field textarea,.field select{width:100%;border:1px solid var(--border);border-radius:8px;background:#0b1223;color:white;padding:11px;font:14px 'DM Sans'}.field textarea{min-height:115px;resize:vertical}.field select option{background:#0b1223}.submit{border:0;border-radius:8px;padding:12px 20px;background:linear-gradient(110deg,#38bdf8,#20df83);font-weight:800;color:#06111c;cursor:pointer}.form-msg{font-size:13px;margin:12px 0 0;color:#86efac}.form-msg.error{color:#fca5a5}.hp{position:absolute;left:-9999px}
+    @media(max-width:850px){.product-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:35px}}
+    @media(max-width:650px){.nav{min-height:72px}.brand svg{width:37px;height:37px}.brand-name{font-size:19px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:22px 5%;background:#0b1223;border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:18px}.nav-links.open{display:flex}.nav-cta{text-align:center}.hero{min-height:570px}.hero-content{padding:80px 0}h1{letter-spacing:-2px}section{padding:75px 0}.product-grid{grid-template-columns:1fr}.product-card{min-height:300px}.footer-content{flex-direction:column;align-items:flex-start}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
   </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container nav">
-    <a class="brand" href="#home" aria-label="VAUMYQUE home">
-      <svg viewBox="0 0 100 100" role="img" aria-label="VAUMYQUE V logo">
-        <defs>
-          <linearGradient id="vgrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#2563eb"/>
-            <stop offset="55%" stop-color="#06b6d4"/>
-            <stop offset="100%" stop-color="#20df83"/>
-          </linearGradient>
-        </defs>
-        <path d="M13 15 L38 15 L53 56 L76 15 L96 15 L63 83 Q55 96 45 83 Z" fill="url(#vgrad)"/>
-        <path d="M9 62 Q46 90 90 43" fill="none" stroke="#20df83" stroke-width="4" stroke-linecap="round"/>
-        <path d="M86 7 L89 16 L98 19 L89 22 L86 31 L83 22 L74 19 L83 16 Z" fill="#20df83"/>
-      </svg>
-      <span class="brand-name">VAUMY<span>QUE</span></span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-      <a href="#contact" class="nav-cta">Contact</a>
-    </nav>
-  </div>
-</header>
-
+<header><div class="container nav">
+<a class="brand" href="#home" aria-label="VAUMYQUE home"><svg viewBox="0 0 100 100" role="img" aria-label="VAUMYQUE V logo"><defs><linearGradient id="vgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="55%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#20df83"/></linearGradient></defs><path d="M13 15 L38 15 L53 56 L76 15 L96 15 L63 83 Q55 96 45 83 Z" fill="url(#vgrad)"/><path d="M9 62 Q46 90 90 43" fill="none" stroke="#20df83" stroke-width="4" stroke-linecap="round"/><path d="M86 7 L89 16 L98 19 L89 22 L86 31 L83 22 L74 19 L83 16 Z" fill="#20df83"/></svg><span class="brand-name">VAUMY<span>QUE</span></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<nav class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact" class="nav-cta">Contact</a></nav>
+</div></header>
 <main>
-
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="hero-content">
-        <div class="eyebrow">Independent AI-Native Software Company</div>
-        <h1>Ideas into <span class="gradient-text">Intelligent Software.</span></h1>
-        <p class="hero-description">
-          We build thoughtful, independent software products that transform
-          meaningful ideas into useful digital experiences.
-        </p>
-        <div class="actions">
-          <a href="#products" class="btn btn-primary">Explore Our Products ↗</a>
-          <a href="#about" class="btn btn-outline">Discover VAUMYQUE</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="products" id="products">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">What We're Building</div>
-        <h2>Our <span class="gradient-text">Products</span></h2>
-        <p>Independent ideas. Purposeful products. Useful digital experiences.</p>
-      </div>
-
-      <div class="product-grid">
-
-        <article class="product-card">
-          <div class="product-icon">✦</div>
-          <div class="product-category">Education Technology</div>
-          <h3>PrepareExamSet</h3>
-          <p>
-            An AI-powered question paper generator designed to support
-            Indian educational boards and languages.
-          </p>
-          <div class="product-bottom">
-            <span class="status">Pre-launch</span>
-            <a class="product-link" href="https://question-paper-ai.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-icon">◈</div>
-          <div class="product-category">Content Workflow</div>
-          <h3>ApproveFlow</h3>
-          <p>
-            A shared workspace where creators and clients can review content,
-            exchange feedback, discuss changes and bring approvals together.
-          </p>
-          <div class="product-bottom">
-            <span class="status">Beta Testing</span>
-            <a class="product-link" href="https://approvflow.pages.dev/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-icon">♫</div>
-          <div class="product-category">Creative Community</div>
-          <h3>Thek</h3>
-          <p>
-            An invite-only creative space for friends to share voices, songs
-            and comedy, collaborate and create together.
-          </p>
-          <div class="product-bottom">
-            <span class="status">Beta Testing</span>
-            <a class="product-link" href="https://hangout-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <div class="eyebrow">About VAUMYQUE</div>
-        <h2>Building software with <span class="gradient-text">purpose.</span></h2>
-        <p>
-          VAUMYQUE is an independent AI-native software product company
-          focused on turning useful ideas into meaningful digital products.
-        </p>
-        <p>
-          We believe good software should solve real problems, simplify
-          everyday experiences and create room for new possibilities.
-        </p>
-      </div>
-
-      <div class="about-visual">
-        <svg viewBox="0 0 200 200" role="img" aria-label="VAUMYQUE geometric V symbol">
-          <defs>
-            <linearGradient id="aboutGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2563eb"/>
-              <stop offset="55%" stop-color="#06b6d4"/>
-              <stop offset="100%" stop-color="#20df83"/>
-            </linearGradient>
-          </defs>
-          <path d="M20 25 L65 25 L105 132 L160 25 L190 25 L126 170 Q112 194 96 170 Z" fill="url(#aboutGrad)"/>
-          <path d="M12 122 Q94 174 185 75" fill="none" stroke="#20df83" stroke-width="7" stroke-linecap="round"/>
-          <path d="M165 12 L170 28 L186 33 L170 38 L165 54 L160 38 L144 33 L160 28 Z" fill="#20df83"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <section class="vision">
-    <div class="container">
-      <div class="eyebrow">Our Vision</div>
-      <h2>Different products. <span class="gradient-text">One clear vision.</span></h2>
-      <p>
-        We explore ideas, build useful software and continuously improve
-        the way people work, learn and create.
-      </p>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container contact-content">
-      <div class="eyebrow">Get in Touch</div>
-      <h2>Have an idea? <span class="gradient-text">Let's connect.</span></h2>
-      <p>
-        We're working on a dedicated contact channel for VAUMYQUE.
-        In the meantime, explore our products and stay tuned for updates.
-      </p>
-      <span class="contact-note">Contact channel coming soon</span>
-    </div>
-  </section>
-
+<section class="hero" id="home"><div class="container"><div class="hero-content"><div class="eyebrow">Independent Software Product Company</div><h1>Ideas into <span class="gradient-text">Intelligent Software.</span></h1><p class="hero-description">We build thoughtful, independent software products that transform meaningful ideas into useful digital experiences.</p><div class="actions"><a href="#products" class="btn btn-primary">Explore Our Products ↗</a><a href="#about" class="btn btn-outline">Discover VAUMYQUE</a></div></div></div></section>
+<section class="products" id="products"><div class="container"><div class="section-heading"><div class="eyebrow">What We're Building</div><h2>Our <span class="gradient-text">Products</span></h2><p>Independent ideas. Purposeful products. Useful digital experiences.</p></div>
+<div class="product-grid">
+<article class="product-card"><div class="product-icon">✦</div><div class="product-category">Education Technology</div><h3>PrepareExamSet</h3><p>An AI-powered question paper generator designed to support Indian educational boards and languages.</p><div class="product-bottom"><span class="status">Pre-launch</span><a class="product-link" href="https://question-paper-ai.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a></div></article>
+<article class="product-card"><div class="product-icon">◈</div><div class="product-category">Content Workflow</div><h3>ApproveFlow</h3><p>A shared workspace where creators and clients can review content, exchange feedback, discuss changes and bring approvals together.</p><div class="product-bottom"><span class="status">Beta Testing</span><a class="product-link" href="https://approvflow.pages.dev/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a></div></article>
+<article class="product-card"><div class="product-icon">♫</div><div class="product-category">Creative Community</div><h3>Thek</h3><p>An invite-only creative space for friends to share voices, songs and comedy, collaborate and create together.</p><div class="product-bottom"><span class="status">Beta Testing</span><a class="product-link" href="https://hangout-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Product ↗</a></div></article>
+</div></div></section>
+<section id="about"><div class="container about-grid"><div class="about-copy"><div class="eyebrow">About VAUMYQUE</div><h2>Building software with <span class="gradient-text">purpose.</span></h2><p>VAUMYQUE is an independent software product company focused on turning useful ideas into meaningful digital products.</p><p>We believe good software should solve real problems, simplify everyday experiences and create room for new possibilities.</p></div><div class="about-visual"><svg viewBox="0 0 200 200" role="img" aria-label="VAUMYQUE geometric V symbol"><defs><linearGradient id="aboutGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="55%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#20df83"/></linearGradient></defs><path d="M20 25 L65 25 L105 132 L160 25 L190 25 L126 170 Q112 194 96 170 Z" fill="url(#aboutGrad)"/><path d="M12 122 Q94 174 185 75" fill="none" stroke="#20df83" stroke-width="7" stroke-linecap="round"/><path d="M165 12 L170 28 L186 33 L170 38 L165 54 L160 38 L144 33 L160 28 Z" fill="#20df83"/></svg></div></div></section>
+<section class="vision"><div class="container"><div class="eyebrow">Our Vision</div><h2>Different products. <span class="gradient-text">One clear vision.</span></h2><p>We explore ideas, build useful software and continuously improve the way people work, learn and create.</p></div></section>
+<section id="contact"><div class="container contact-content"><div class="eyebrow">Get in Touch</div><h2>Have an idea? <span class="gradient-text">Let's connect.</span></h2><p>Send us a message. Our team will review your enquiry and get back to you.</p><button class="btn btn-primary" id="openContact">Send a Message ↗</button></div></section>
 </main>
+<footer><div class="container footer-content"><div><a class="brand" href="#home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="footGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="55%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#20df83"/></linearGradient></defs><path d="M13 15 L38 15 L53 56 L76 15 L96 15 L63 83 Q55 96 45 83 Z" fill="url(#footGrad)"/><path d="M9 62 Q46 90 90 43" fill="none" stroke="#20df83" stroke-width="4" stroke-linecap="round"/></svg><span class="brand-name">VAUMY<span>QUE</span></span></a><div class="footer-tagline">INNOVATE · SIMPLIFY · EMPOWER</div></div><p>© <span id="year"></span> VAUMYQUE. All rights reserved.</p></div></footer>
 
-<footer>
-  <div class="container footer-content">
-    <div>
-      <a class="brand" href="#home">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="footGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2563eb"/>
-              <stop offset="55%" stop-color="#06b6d4"/>
-              <stop offset="100%" stop-color="#20df83"/>
-            </linearGradient>
-          </defs>
-          <path d="M13 15 L38 15 L53 56 L76 15 L96 15 L63 83 Q55 96 45 83 Z" fill="url(#footGrad)"/>
-          <path d="M9 62 Q46 90 90 43" fill="none" stroke="#20df83" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-name">VAUMY<span>QUE</span></span>
-      </a>
-      <div class="footer-tagline">INNOVATE · SIMPLIFY · EMPOWER</div>
-    </div>
-    <p>© <span id="year"></span> VAUMYQUE. All rights reserved.</p>
-  </div>
-</footer>
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle"><div class="modal-box"><button class="close" data-close aria-label="Close">×</button><h2 id="contactTitle">Send us a message</h2><p>Required fields are marked. Your message is private and only visible to the VAUMYQUE team.</p><form id="contactForm"><div class="form-grid"><div class="field"><label>Name *</label><input name="name" maxlength="100" required autocomplete="name"></div><div class="field"><label>Email *</label><input name="email" type="email" maxlength="254" required autocomplete="email"></div><div class="field full"><label>Company (optional)</label><input name="company" maxlength="120"></div><div class="field full"><label>Subject *</label><input name="subject" maxlength="160" required></div><div class="field full"><label>Message *</label><textarea name="message" minlength="10" maxlength="5000" required></textarea></div></div><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="submit" type="submit">Submit message</button><p class="form-msg" id="contactMsg" role="status"></p></form></div></div>
 
 <script>
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
+const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰'});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const contactModal=document.getElementById('contactModal');
+function openModal(m){m.classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(m){m.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('openContact').onclick=()=>openModal(contactModal);
 
-  menuToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.textContent = isOpen ? '×' : '☰';
-  });
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.closest('.modal')));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(closeModal)});
+async function submitForm(form,url,msg){const out=document.getElementById(msg),button=form.querySelector('button[type=submit]');out.className='form-msg';out.textContent='Submitting…';button.disabled=true;try{const data=Object.fromEntries(new FormData(form).entries());const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await r.json();if(!r.ok)throw Error(result.error||'Submission failed');out.textContent=result.message||'Submitted successfully.';form.reset();}catch(e){out.className='form-msg error';out.textContent=e.message;}finally{button.disabled=false}}
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();submitForm(e.target,'/api/contact','contactMsg')});
 
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.textContent = '☰';
-    });
-  });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-
-</body>
-</html>
+</body></html>
